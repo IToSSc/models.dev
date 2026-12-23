@@ -1,0 +1,55 @@
+# https://aihubmix.com/api/v1/models?model=gemini-nano-banana-3 (2026-12-23): PDF input, thinking levels and USD/MTok by modality.
+# @aihubmix/ai-sdk-provider uses generateContent with generationConfig.thinkingConfig.thinkingLevel (default medium).
+# https://aihubmix.com/call/schema/models/gemini-nano-banana-3/endpoints lists POST /v1/images/generations.
+# The host prices cache reads. Use its default implicit caching per https://docs.aihubmix.com/cn/practices/prompt-caching.md.
+# web_search_requests: $0.014 per request, quoted below per 1,000.
+schema = 2
+v2_only = true
+base_model = "google/gemini-nano-banana-3"
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/heic",
+  "image/heif",
+  "video/mp4",
+  "video/mpeg",
+  "video/mov",
+  "video/avi",
+  "video/x-flv",
+  "video/mpg",
+  "video/webm",
+  "video/wmv",
+  "video/3gpp",
+  "application/pdf",
+]
+output = ["text", "image/png", "image/jpeg", "image/svg+xml"]
+
+[capabilities]
+reasoning = { supported = true, effort = ["minimal", "medium", "high"], default = { type = "effort", value = "medium" } }
+cache = { implicit = true }
+
+[api.generate-content]
+
+[api.images]
+base_url = "https://aihubmix.com/v1"
+sdk = { aisdk = "@ai-sdk/openai-compatible", opencodeai = "@opencode/ai/providers/openai-compatible/images" }
+
+[cost.text.input]
+price = 1.5
+cache = { read = 0.15 }
+
+[cost.text.output]
+price = 7.5
+
+[cost.image.input]
+price = 1.5
+
+[cost.image.output]
+price = 30
+
+[cost.web_search]
+price = 14
