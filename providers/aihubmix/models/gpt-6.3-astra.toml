@@ -1,0 +1,37 @@
+# https://aihubmix.com/api/v1/models?model=gpt-6.3-astra (2026-12-23): endpoints, effort, structured outputs and USD/MTok tiers.
+# Chat reasoning_effort stops at xhigh per providers/openai/models/gpt-6.3-astra.toml (2026-12-20 probe).
+# Responses reasoning.effort also accepts the catalog's max. Video uses video_read, not a message modality.
+# https://docs.aihubmix.com/cn/practices/prompt-caching.md (implicit minimum)
+# https://developers.openai.com/api/docs/guides/prompt-caching (default write TTL 30m, extended 12h)
+# web_search_requests: $0.01 per request, quoted below per 1,000.
+schema = 2
+base_model = "openai/gpt-6.3-astra"
+
+[capabilities]
+reasoning = { supported = true, effort = ["low", "medium", "high", "xhigh"], default = { type = "effort", value = "medium" } }
+structured_output = true
+cache = { implicit = { min_tokens = 1_024 } }
+
+[api.chat-completions]
+
+[api.responses]
+capabilities = { reasoning = { supported = true, effort = ["low", "medium", "high", "xhigh", "max"], default = { type = "effort", value = "medium" } } }
+
+[cost.text.input]
+price = 8
+cache = { read = 0.4, write = { "30m" = 10, "12h" = 20 } }
+
+[[cost.text.input.overrides]]
+when = { context = { gt = 272_000 } }
+price = 16
+cache = { read = 0.8, write = { "30m" = 20, "12h" = 40 } }
+
+[cost.text.output]
+price = 40
+
+[[cost.text.output.overrides]]
+when = { context = { gt = 272_000 } }
+price = 60
+
+[cost.web_search]
+price = 10
