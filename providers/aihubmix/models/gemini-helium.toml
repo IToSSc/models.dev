@@ -1,0 +1,29 @@
+# https://aihubmix.com/api/v1/models?model=gemini-helium (2026-12-23): USD/MTok, structured outputs and thinking levels.
+# @aihubmix/ai-sdk-provider routes Gemini to generateContent. generationConfig.thinkingConfig.thinkingLevel defaults to high.
+# https://docs.aihubmix.com/cn/practices/prompt-caching.md and providers/google/models/gemini-helium.toml (implicit only).
+# web_search_requests: $0.014 per request, quoted below per 1,000.
+schema = 2
+base_model = "google/gemini-helium"
+
+[capabilities]
+reasoning = { supported = true, effort = ["minimal", "low", "medium", "high", "xhigh"], default = { type = "effort", value = "high" } }
+structured_output = true
+cache = { implicit = true }
+
+[api.generate-content]
+
+[cost.text.input]
+price = 1.65
+cache = { read = 0.0825 }
+
+[cost.text.output]
+price = 8.25
+
+[cost.audio.input]
+price = 1.65
+
+[cost.video.input]
+price = 1.65
+
+[cost.web_search]
+price = 14
